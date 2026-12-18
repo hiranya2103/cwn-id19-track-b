@@ -1,0 +1,166 @@
+$ playwright-cli -s=cwn19b-m open http://localhost:3431/login
+### Browser `cwn19b-m` opened with pid 38592.
+### Ran Playwright code
+```js
+await page.goto('http://localhost:3431/login');
+```
+### Page
+- Page URL: http://localhost:3431/login
+- Page Title: StormEye
+- Console: 1 errors, 0 warnings
+### Snapshot
+- [Snapshot](.playwright-cli\page-2026-12-18T10-19-29-136Z.yml)
+### Events
+- New console entries: .playwright-cli\console-2026-12-18T10-19-28-467Z.log#L1
+
+$ playwright-cli -s=cwn19b-m goto http://localhost:3431/login
+- [Snapshot](.playwright-cli\page-2026-12-18T10-19-30-807Z.yml)
+
+$ playwright-cli -s=cwn19b-m fill [data-testid=login-username] staff1
+
+
+$ playwright-cli -s=cwn19b-m fill [data-testid=login-password] Hw-test-pass
+
+
+$ playwright-cli -s=cwn19b-m click [data-testid=login-submit]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-19-36-012Z.yml)
+
+$ playwright-cli -s=cwn19b-m goto http://localhost:3431/submit
+- [Snapshot](.playwright-cli\page-2026-12-18T10-19-38-920Z.yml)
+
+$ playwright-cli -s=cwn19b-m click [data-testid=submit-files]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-19-40-231Z.yml)
+
+$ playwright-cli -s=cwn19b-m upload C:\WorkSpaces\LEARNING\UPSKILLING\Track-04-AI-Vibecoding\Teaching_CWN2026\_lab-results\05_Final_Homework\cwn-id19-track-b\hw\app\test\fixtures\out\p45.png
+- [Snapshot](.playwright-cli\page-2026-12-18T10-19-41-988Z.yml)
+
+$ playwright-cli -s=cwn19b-m click [data-testid=submit-send]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-19-44-591Z.yml)
+
+$ playwright-cli -s=cwn19b-m click [data-testid=logout]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-19-50-247Z.yml)
+
+$ playwright-cli -s=cwn19b-m goto http://localhost:3431/login
+- [Snapshot](.playwright-cli\page-2026-12-18T10-19-52-687Z.yml)
+
+$ playwright-cli -s=cwn19b-m fill [data-testid=login-username] reviewer1
+
+
+$ playwright-cli -s=cwn19b-m fill [data-testid=login-password] Hw-test-pass
+
+
+$ playwright-cli -s=cwn19b-m click [data-testid=login-submit]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-19-56-924Z.yml)
+
+$ playwright-cli -s=cwn19b-m click [data-testid=override-open]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-20-00-804Z.yml)
+
+$ playwright-cli -s=cwn19b-m select [data-testid=override-status] OK
+- [Snapshot](.playwright-cli\page-2026-12-18T10-20-02-254Z.yml)
+
+$ playwright-cli -s=cwn19b-m fill [data-testid=override-reason] ตรวจภาพซ้ำแล้วปกติ
+
+
+$ playwright-cli -s=cwn19b-m click [data-testid=override-cancel]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-20-05-902Z.yml)
+
+$ playwright-cli -s=cwn19b-m eval () => document.querySelector('[data-testid=override-modal]')?.innerText ?? null
+null
+
+$ playwright-cli -s=cwn19b-m goto http://localhost:3431/results
+- [Snapshot](.playwright-cli\page-2026-12-18T10-20-08-994Z.yml)
+
+$ playwright-cli -s=cwn19b-m eval () => [...document.querySelectorAll('[data-testid=result-row]')].map(r=>[r.dataset.item,r.dataset.status,r.dataset.originalStatus])
+[
+  [
+    "p45.png",
+    "WARN",
+    "WARN"
+  ]
+]
+
+$ playwright-cli -s=cwn19b-m click [data-testid=override-open]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-20-13-194Z.yml)
+
+$ playwright-cli -s=cwn19b-m select [data-testid=override-status] OK
+- [Snapshot](.playwright-cli\page-2026-12-18T10-20-14-395Z.yml)
+
+$ playwright-cli -s=cwn19b-m fill [data-testid=override-reason] ตรวจภาพซ้ำแล้วปกติ
+
+
+$ playwright-cli -s=cwn19b-m press Escape
+
+
+$ playwright-cli -s=cwn19b-m eval () => document.querySelector('[data-testid=override-modal]')?.innerText ?? null
+null
+
+$ playwright-cli -s=cwn19b-m goto http://localhost:3431/results
+- [Snapshot](.playwright-cli\page-2026-12-18T10-20-20-027Z.yml)
+
+$ playwright-cli -s=cwn19b-m eval () => [...document.querySelectorAll('[data-testid=result-row]')].map(r=>[r.dataset.item,r.dataset.status,r.dataset.originalStatus])
+[
+  [
+    "p45.png",
+    "WARN",
+    "WARN"
+  ]
+]
+
+$ playwright-cli -s=cwn19b-m click [data-testid=override-open]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-20-24-074Z.yml)
+
+$ playwright-cli -s=cwn19b-m select [data-testid=override-status] OK
+- [Snapshot](.playwright-cli\page-2026-12-18T10-20-25-344Z.yml)
+
+$ playwright-cli -s=cwn19b-m fill [data-testid=override-reason] แก้ครั้งที่หนึ่งเป็นปกติ
+
+
+$ playwright-cli -s=cwn19b-m click [data-testid=override-submit]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-20-28-819Z.yml)
+
+$ playwright-cli -s=cwn19b-m click [data-testid=override-open]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-20-32-225Z.yml)
+
+$ playwright-cli -s=cwn19b-m select [data-testid=override-status] ALERT
+- [Snapshot](.playwright-cli\page-2026-12-18T10-20-33-559Z.yml)
+
+$ playwright-cli -s=cwn19b-m fill [data-testid=override-reason] <img src=x onerror=window.__x=1> แก้ครั้งที่สอง
+
+
+$ playwright-cli -s=cwn19b-m click [data-testid=override-submit]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-20-37-177Z.yml)
+
+$ playwright-cli -s=cwn19b-m goto http://localhost:3431/results
+- [Snapshot](.playwright-cli\page-2026-12-18T10-20-39-671Z.yml)
+
+$ playwright-cli -s=cwn19b-m eval () => [...document.querySelectorAll('[data-testid=result-row]')].map(r=>[r.dataset.item,r.dataset.status,r.dataset.originalStatus])
+[
+  [
+    "p45.png",
+    "ALERT",
+    "WARN"
+  ]
+]
+
+$ playwright-cli -s=cwn19b-m click [data-testid=override-open]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-20-43-948Z.yml)
+
+$ playwright-cli -s=cwn19b-m screenshot --filename=C:\WorkSpaces\LEARNING\UPSKILLING\Track-04-AI-Vibecoding\Teaching_CWN2026\_lab-results\05_Final_Homework\cwn-id19-track-b\hw\test\evidence\explore\CH-02cd.png
+- [Screenshot of viewport](..\evidence\explore\CH-02cd.png)
+
+$ playwright-cli -s=cwn19b-m eval () => [...document.querySelectorAll('[data-testid=override-history-row]')].map(r=>r.dataset.old+'→'+r.dataset.new)
+[
+  "OK→ALERT",
+  "WARN→OK"
+]
+
+$ playwright-cli -s=cwn19b-m eval () => ({x: window.__x ?? null, img: document.querySelectorAll('[data-testid=override-history] img').length, text: document.querySelector('[data-testid=override-history]').innerText.includes('<img')})
+{
+  "x": null,
+  "img": 0,
+  "text": true
+}
+
+$ playwright-cli -s=cwn19b-m close
+Browser 'cwn19b-m' closed
+

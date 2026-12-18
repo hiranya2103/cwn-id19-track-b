@@ -1,0 +1,166 @@
+$ playwright-cli -s=cwn19b-m open http://localhost:3431/login
+### Browser `cwn19b-m` opened with pid 5292.
+### Ran Playwright code
+```js
+await page.goto('http://localhost:3431/login');
+```
+### Page
+- Page URL: http://localhost:3431/login
+- Page Title: StormEye
+- Console: 1 errors, 0 warnings
+### Snapshot
+- [Snapshot](.playwright-cli\page-2026-12-18T10-18-02-102Z.yml)
+### Events
+- New console entries: .playwright-cli\console-2026-12-18T10-17-59-898Z.log#L1
+
+$ playwright-cli -s=cwn19b-m console
+Total messages: 1 (Errors: 1, Warnings: 0)
+
+[ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3431/favicon.ico:0
+
+$ playwright-cli -s=cwn19b-m goto http://localhost:3431/login
+- [Snapshot](.playwright-cli\page-2026-12-18T10-18-04-899Z.yml)
+
+$ playwright-cli -s=cwn19b-m fill [data-testid=login-username] staff1
+
+
+$ playwright-cli -s=cwn19b-m fill [data-testid=login-password] Hw-test-pass
+
+
+$ playwright-cli -s=cwn19b-m click [data-testid=login-submit]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-18-10-544Z.yml)
+
+$ playwright-cli -s=cwn19b-m goto http://localhost:3431/submit
+- [Snapshot](.playwright-cli\page-2026-12-18T10-18-13-442Z.yml)
+
+$ playwright-cli -s=cwn19b-m click [data-testid=submit-send]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-18-15-833Z.yml)
+
+$ playwright-cli -s=cwn19b-m eval () => document.querySelector('[data-testid=submit-error]')?.innerText ?? null
+"กรุณาเลือกภาพอย่างน้อย 1 ภาพ"
+
+$ playwright-cli -s=cwn19b-m goto http://localhost:3431/results
+- [Snapshot](.playwright-cli\page-2026-12-18T10-18-20-655Z.yml)
+
+$ playwright-cli -s=cwn19b-m eval () => [...document.querySelectorAll('[data-testid=result-row]')].map(r=>[r.dataset.item,r.dataset.status,r.dataset.originalStatus])
+[]
+
+$ playwright-cli -s=cwn19b-m goto http://localhost:3431/submit
+- [Snapshot](.playwright-cli\page-2026-12-18T10-18-23-778Z.yml)
+
+$ playwright-cli -s=cwn19b-m click [data-testid=submit-files]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-18-25-115Z.yml)
+
+$ playwright-cli -s=cwn19b-m upload C:\WorkSpaces\LEARNING\UPSKILLING\Track-04-AI-Vibecoding\Teaching_CWN2026\_lab-results\05_Final_Homework\cwn-id19-track-b\hw\test\.explore\บ้าน หลังที่ 5.png
+- [Snapshot](.playwright-cli\page-2026-12-18T10-18-26-876Z.yml)
+
+$ playwright-cli -s=cwn19b-m click [data-testid=submit-send]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-18-29-600Z.yml)
+
+$ playwright-cli -s=cwn19b-m goto http://localhost:3431/results
+- [Snapshot](.playwright-cli\page-2026-12-18T10-18-35-500Z.yml)
+
+$ playwright-cli -s=cwn19b-m eval () => [...document.querySelectorAll('[data-testid=result-row]')].map(r=>[r.dataset.item,r.dataset.status,r.dataset.originalStatus])
+[
+  [
+    "บ้าน หลังที่ 5.png",
+    "OK",
+    "OK"
+  ]
+]
+
+$ playwright-cli -s=cwn19b-m goto http://localhost:3431/submit
+- [Snapshot](.playwright-cli\page-2026-12-18T10-18-38-560Z.yml)
+
+$ playwright-cli -s=cwn19b-m click [data-testid=submit-files]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-18-39-948Z.yml)
+
+$ playwright-cli -s=cwn19b-m upload C:\WorkSpaces\LEARNING\UPSKILLING\Track-04-AI-Vibecoding\Teaching_CWN2026\_lab-results\05_Final_Homework\cwn-id19-track-b\hw\test\.explore\fake.png
+- [Snapshot](.playwright-cli\page-2026-12-18T10-18-41-574Z.yml)
+
+$ playwright-cli -s=cwn19b-m click [data-testid=submit-send]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-18-43-828Z.yml)
+
+$ playwright-cli -s=cwn19b-m eval () => location.pathname
+"/submit"
+
+$ playwright-cli -s=cwn19b-m eval () => document.querySelector('[data-testid=submit-error]')?.innerText ?? null
+"\"fake.png\" ไม่ใช่ภาพ JPG หรือ PNG · ไม่ได้บันทึกรายการใดในชุด"
+
+$ playwright-cli -s=cwn19b-m screenshot --filename=C:\WorkSpaces\LEARNING\UPSKILLING\Track-04-AI-Vibecoding\Teaching_CWN2026\_lab-results\05_Final_Homework\cwn-id19-track-b\hw\test\evidence\explore\CH-01c.png
+- [Screenshot of viewport](..\evidence\explore\CH-01c.png)
+
+$ playwright-cli -s=cwn19b-m goto http://localhost:3431/results
+- [Snapshot](.playwright-cli\page-2026-12-18T10-18-51-696Z.yml)
+
+$ playwright-cli -s=cwn19b-m eval () => [...document.querySelectorAll('[data-testid=result-row]')].map(r=>[r.dataset.item,r.dataset.status,r.dataset.originalStatus])
+[
+  [
+    "บ้าน หลังที่ 5.png",
+    "OK",
+    "OK"
+  ]
+]
+
+$ playwright-cli -s=cwn19b-m goto http://localhost:3431/submit
+- [Snapshot](.playwright-cli\page-2026-12-18T10-18-54-753Z.yml)
+
+$ playwright-cli -s=cwn19b-m click [data-testid=submit-files]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-18-56-100Z.yml)
+
+$ playwright-cli -s=cwn19b-m upload C:\WorkSpaces\LEARNING\UPSKILLING\Track-04-AI-Vibecoding\Teaching_CWN2026\_lab-results\05_Final_Homework\cwn-id19-track-b\hw\test\.explore\zero.png
+- [Snapshot](.playwright-cli\page-2026-12-18T10-18-57-808Z.yml)
+
+$ playwright-cli -s=cwn19b-m click [data-testid=submit-send]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-19-00-172Z.yml)
+
+$ playwright-cli -s=cwn19b-m eval () => location.pathname
+"/submit"
+
+$ playwright-cli -s=cwn19b-m eval () => document.querySelector('[data-testid=submit-error]')?.innerText ?? null
+"\"zero.png\" ไม่ใช่ภาพ JPG หรือ PNG · ไม่ได้บันทึกรายการใดในชุด"
+
+$ playwright-cli -s=cwn19b-m goto http://localhost:3431/results
+- [Snapshot](.playwright-cli\page-2026-12-18T10-19-06-737Z.yml)
+
+$ playwright-cli -s=cwn19b-m eval () => [...document.querySelectorAll('[data-testid=result-row]')].map(r=>[r.dataset.item,r.dataset.status,r.dataset.originalStatus])
+[
+  [
+    "บ้าน หลังที่ 5.png",
+    "OK",
+    "OK"
+  ]
+]
+
+$ playwright-cli -s=cwn19b-m goto http://localhost:3431/submit
+- [Snapshot](.playwright-cli\page-2026-12-18T10-19-09-986Z.yml)
+
+$ playwright-cli -s=cwn19b-m click [data-testid=submit-files]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-19-11-365Z.yml)
+
+$ playwright-cli -s=cwn19b-m upload C:\WorkSpaces\LEARNING\UPSKILLING\Track-04-AI-Vibecoding\Teaching_CWN2026\_lab-results\05_Final_Homework\cwn-id19-track-b\hw\app\test\fixtures\out\p10_01.png
+- [Snapshot](.playwright-cli\page-2026-12-18T10-19-13-236Z.yml)
+
+$ playwright-cli -s=cwn19b-m dblclick [data-testid=submit-send]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-19-14-789Z.yml)
+
+$ playwright-cli -s=cwn19b-m goto http://localhost:3431/results
+- [Snapshot](.playwright-cli\page-2026-12-18T10-19-19-981Z.yml)
+
+$ playwright-cli -s=cwn19b-m eval () => [...document.querySelectorAll('[data-testid=result-row]')].map(r=>[r.dataset.item,r.dataset.status,r.dataset.originalStatus])
+[
+  [
+    "p10_01.png",
+    "OK",
+    "OK"
+  ],
+  [
+    "บ้าน หลังที่ 5.png",
+    "OK",
+    "OK"
+  ]
+]
+
+$ playwright-cli -s=cwn19b-m close
+Browser 'cwn19b-m' closed
+

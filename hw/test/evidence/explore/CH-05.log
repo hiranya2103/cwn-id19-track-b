@@ -1,0 +1,98 @@
+$ playwright-cli -s=cwn19b-m open http://localhost:3431/login
+### Browser `cwn19b-m` opened with pid 40364.
+### Ran Playwright code
+```js
+await page.goto('http://localhost:3431/login');
+```
+### Page
+- Page URL: http://localhost:3431/login
+- Page Title: StormEye
+- Console: 1 errors, 0 warnings
+### Snapshot
+- [Snapshot](.playwright-cli\page-2026-12-18T10-23-52-488Z.yml)
+### Events
+- New console entries: .playwright-cli\console-2026-12-18T10-23-52-211Z.log#L1
+
+$ playwright-cli -s=cwn19b-m goto http://localhost:3431/login
+- [Snapshot](.playwright-cli\page-2026-12-18T10-23-53-097Z.yml)
+
+$ playwright-cli -s=cwn19b-m fill [data-testid=login-username] staff1
+
+
+$ playwright-cli -s=cwn19b-m fill [data-testid=login-password] Hw-test-pass
+
+
+$ playwright-cli -s=cwn19b-m click [data-testid=login-submit]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-23-56-363Z.yml)
+
+$ playwright-cli -s=cwn19b-m goto http://localhost:3431/batches/zzz
+- [Snapshot](.playwright-cli\page-2026-12-18T10-23-59-501Z.yml)
+
+$ playwright-cli -s=cwn19b-m eval () => [performance.getEntriesByType('navigation')[0].responseStatus, document.body.innerText.slice(0,120)]
+[
+  404,
+  "StormEye\nMOCK\nส่งงาน\nผล\nstaff1\nผู้ส่งงาน · U1 ชายฝั่ง\nออกจากระบบ\n404\nThis page could not be found.\nhw-19b-w4rzne · mock "
+]
+
+$ playwright-cli -s=cwn19b-m goto http://localhost:3431/batches/00000000-0000-4000-8000-000000000000
+- [Snapshot](.playwright-cli\page-2026-12-18T10-24-01-444Z.yml)
+
+$ playwright-cli -s=cwn19b-m eval () => [performance.getEntriesByType('navigation')[0].responseStatus, document.body.innerText.slice(0,120)]
+[
+  404,
+  "StormEye\nMOCK\nส่งงาน\nผล\nstaff1\nผู้ส่งงาน · U1 ชายฝั่ง\nออกจากระบบ\n404\nThis page could not be found.\nhw-19b-w4rzne · mock "
+]
+
+$ playwright-cli -s=cwn19b-m goto http://localhost:3431/submit
+- [Snapshot](.playwright-cli\page-2026-12-18T10-24-03-251Z.yml)
+
+$ playwright-cli -s=cwn19b-m click [data-testid=submit-files]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-24-03-936Z.yml)
+
+$ playwright-cli -s=cwn19b-m upload C:\WorkSpaces\LEARNING\UPSKILLING\Track-04-AI-Vibecoding\Teaching_CWN2026\_lab-results\05_Final_Homework\cwn-id19-track-b\hw\app\test\fixtures\out\p10_poison.png
+- [Snapshot](.playwright-cli\page-2026-12-18T10-24-05-187Z.yml)
+
+$ playwright-cli -s=cwn19b-m click [data-testid=submit-send]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-24-07-097Z.yml)
+
+$ playwright-cli -s=cwn19b-m eval () => location.pathname
+"/batches/f4e3d506-fd6e-43f7-8da6-3ed621a83bd7"
+
+$ playwright-cli -s=cwn19b-m eval () => [...document.querySelectorAll('[data-testid=batch-status-count]')].filter(e=>e.dataset.count!='0').map(e=>e.dataset.status+e.dataset.count)
+[
+  "ERROR1"
+]
+
+$ playwright-cli -s=cwn19b-m eval () => document.querySelector('[data-testid=batch-top-empty]')?.innerText ?? null
+"ไม่มีรายการที่มีค่า p_pct"
+
+$ playwright-cli -s=cwn19b-m screenshot --filename=C:\WorkSpaces\LEARNING\UPSKILLING\Track-04-AI-Vibecoding\Teaching_CWN2026\_lab-results\05_Final_Homework\cwn-id19-track-b\hw\test\evidence\explore\CH-05c.png
+- [Screenshot of viewport](..\evidence\explore\CH-05c.png)
+
+$ playwright-cli -s=cwn19b-m goto http://localhost:3431/login
+- [Snapshot](.playwright-cli\page-2026-12-18T10-24-18-839Z.yml)
+
+$ playwright-cli -s=cwn19b-m fill [data-testid=login-username] staff2
+
+
+$ playwright-cli -s=cwn19b-m fill [data-testid=login-password] Hw-test-pass
+
+
+$ playwright-cli -s=cwn19b-m click [data-testid=login-submit]
+- [Snapshot](.playwright-cli\page-2026-12-18T10-24-22-310Z.yml)
+
+$ playwright-cli -s=cwn19b-m goto http://localhost:3431/batches/f4e3d506-fd6e-43f7-8da6-3ed621a83bd7
+- [Snapshot](.playwright-cli\page-2026-12-18T10-24-24-654Z.yml)
+
+$ playwright-cli -s=cwn19b-m eval () => location.pathname
+"/batches/f4e3d506-fd6e-43f7-8da6-3ed621a83bd7"
+
+$ playwright-cli -s=cwn19b-m eval () => [performance.getEntriesByType('navigation')[0].responseStatus, document.body.innerText.slice(0,120)]
+[
+  404,
+  "StormEye\nMOCK\nส่งงาน\nผล\nstaff2\nผู้ส่งงาน · U2 ตอนใน\nออกจากระบบ\n404\nThis page could not be found.\nhw-19b-w4rzne · mock · "
+]
+
+$ playwright-cli -s=cwn19b-m close
+Browser 'cwn19b-m' closed
+
