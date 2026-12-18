@@ -3,7 +3,7 @@
 ลำดับคำสั่งตั้งแต่ก่อนเช่าจนลบเครื่อง ทำตามลำดับ ห้ามข้าม · อ้างอิง README ของโจทย์ (ระบบหลักฐาน ขั้นที่ 1–7 · ระยะ M · C · E) · เครื่องมือ AI อยู่ใน `ai/train/*.py` และ `ai/loadgen/loadgen.py` (ไฟล์เดียวทำ serve · eval · capacity · failover · summarize)
 
 - **【R】** = พิมพ์บนเครื่องที่เช่า · **【L】** = พิมพ์บนเครื่องเรา
-- ค่าที่ต้องแทน: `<NONCE>` (12 ตัว จาก Google Sheet) · `<HOST>` `<PORT>` (ssh ของ Vast.ai) · `<ID>` (instance id) · `<owner>` · `<N>` (เลขผู้สอบ สำหรับ `--examinee`)
+- ค่าที่ต้องแทน: `<NONCE>` (12 ตัว จาก Google Sheet) · `<HOST>` `<PORT>` (ssh ของ Vast.ai) · `<ID>` (instance id) · `<owner>`
 - ค่าลับ (`GH_EVIDENCE_TOKEN` · `AI_API_KEY` · `HF_TOKEN`) พิมพ์ใน shell หรือใส่ใน `~/hw/.env` (mode 600) เท่านั้น ห้ามเขียนลงไฟล์ใน repository · ในเอกสารนี้ใช้ `<AI_API_KEY>`
 - กฎทองของหลักฐาน: **recorder เปิดก่อนงานอื่น** · **`echo <phase> > ~/hw/PHASE` ก่อนเริ่มทุกช่วง** · ไฟล์ผลเขียนลง `~/hw/results/` ขณะรันเท่านั้น · ห้ามแก้ไฟล์ใน `results/` หลังเขียนเสร็จ · ห้าม push `evidence-live` จากเครื่องเราจนกว่า recorder จะปิด
 - งบเวลา: `train` ≤ 60 นาที (`train_lora.py --max-minutes` หยุดเองที่ 40 นาที) · `eval` ≤ 60 นาที (นับจาก heartbeat แรกถึงสุดท้ายของช่วง)
@@ -64,19 +64,20 @@ kill %1
 # label = hw-19b-w4rzne · เปิดพอร์ต 8080 (NGINX สำหรับเว็บโหมด GPU) · เช่าครั้งเดียวต่อเนื่องถึงจบระยะ C
 vastai show instance <ID> --raw \
   | jq 'del(.extra_env, .jupyter_token, .onstart, .ssh_key)' > vast_instance_start.json
-scp -P <PORT> vast_instance_start.json root@<HOST>:~/         # วางใน evidence/live หลัง clone (ข้อ 2.2)
+scp -P <PORT> vast_instance_start.json recorder.py root@<HOST>:~/   # recorder.py ต้องอยู่บนเครื่องก่อนข้อ 2.1 · json วางใน evidence/live หลัง clone (ข้อ 2.2)
 ```
 
 ## 2 · `setup` 【R】 — recorder ก่อนทุกอย่าง
 
 ```bash
 # 2.1 recorder เป็นงานแรก (ก่อน apt · pip · ดาวน์โหลดใด ๆ)
+command -v git rsync || (apt-get update && apt-get install -y git rsync)
 export NONCE=<NONCE>
 export GH_EVIDENCE_TOKEN=github_pat_...        # พิมพ์ใน shell ไม่เขียนลงไฟล์
 git clone --branch evidence-live --single-branch \
   https://x-access-token:${GH_EVIDENCE_TOKEN}@github.com/<owner>/cwn-id19-track-b.git ~/evidence
 mkdir -p ~/hw/results && echo setup > ~/hw/PHASE
-nohup python3 ~/recorder.py --nonce "$NONCE" --examinee <N> \
+nohup python3 ~/recorder.py --nonce "$NONCE" --examinee 19b \
   --repo ~/evidence --watch ~/hw/results --phase-file ~/hw/PHASE > ~/recorder.log 2>&1 &
 echo $! > ~/recorder.pid
 tail -n 3 ~/recorder.log                       # ต้องเห็น heartbeat แรก
@@ -89,7 +90,6 @@ mv ~/vast_instance_start.json ~/evidence/evidence/live/
 ```bash
 rsync -a -e "ssh -p <PORT>" app/ai app/dashboard root@<HOST>:~/hw/app/
 rsync -a -e "ssh -p <PORT>" <t0_kit>/06/hidden_eval/ root@<HOST>:~/hidden_eval/   # ที่ที่ loadgen.py หาเป็นค่าตั้งต้น
-scp -P <PORT> recorder.py root@<HOST>:~/       # ถ้ายังไม่ได้วางก่อนข้อ 2.1
 ```
 
 【R】 ติดตั้งและตรวจเครื่อง:
@@ -97,8 +97,8 @@ scp -P <PORT> recorder.py root@<HOST>:~/       # ถ้ายังไม่ไ�
 ```bash
 echo "$NONCE" > ~/hw/NONCE                     # dashboard มุมจอและ loadgen อ่านจากไฟล์/ตัวแปรนี้ (ไม่ใช่ค่าลับ)
 umask 077; printf 'AI_API_KEY=%s\n' '<AI_API_KEY>' > ~/hw/.env; umask 022
-apt-get update && apt-get install -y nginx ffmpeg jq
-pip install vllm peft transformers pillow     # ใช้รุ่นที่เข้ากับ torch ของ image · ตรวจ import ก่อนไปต่อ
+apt-get update && apt-get install -y nginx ffmpeg jq curl
+pip install vllm peft transformers pillow datasets matplotlib     # ใช้รุ่นที่เข้ากับ torch ของ image · ตรวจ import ก่อนไปต่อ
 python3 -c "import torch;print(torch.cuda.is_available(), torch.cuda.device_count())"   # ต้องได้ True 2
 nvidia-smi
 cd ~/hw/app
