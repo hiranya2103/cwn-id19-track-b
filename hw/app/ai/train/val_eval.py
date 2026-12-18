@@ -224,6 +224,8 @@ def main(argv: list[str] | None = None) -> int:
     elif len(rows) != sc.N_VAL:
         raise SystemExit(f"val.jsonl has {len(rows)} rows, expected {sc.N_VAL}")
 
+    if not a.dry_run:
+        sc.require_gateway(a.base_url, a.api_key, [MODEL_NAMES[m] for m in models])
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     lock = threading.Lock()

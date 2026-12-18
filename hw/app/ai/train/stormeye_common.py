@@ -100,6 +100,27 @@ def round_half_up(num: int, den: int, places: int = 3) -> float:
     return q / scale
 
 
+def require_gateway(base_url: str, api_key: str, models: Iterable[str], tries: int = 4) -> None:
+    """Stop before the first eval request when NGINX / key / vLLM / model is not right (GET /v1/models, no item sent).
+
+    Every eval id may be sent once only, so a dead gateway would turn the whole set into errors for good.
+    Several tries: least_conn spreads them over the upstreams, every one of them must answer.
+    """
+    import urllib.request
+
+    req = urllib.request.Request(base_url.rstrip("/") + "/v1/models", headers={"Authorization": f"Bearer {api_key}"})
+    for _ in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                served = {m.get("id") for m in json.loads(resp.read().decode("utf-8")).get("data", [])}
+        except Exception as exc:  # noqa: BLE001
+            raise SystemExit(f"gateway check failed at {base_url}/v1/models: {type(exc).__name__}: {exc} - "
+                             "nothing was sent (start NGINX + vLLM, check the API key, then run again)") from None
+        missing = set(models) - served
+        if missing:
+            raise SystemExit(f"gateway serves {sorted(served)} but {sorted(missing)} is missing - nothing was sent")
+
+
 def write_json(path: str | os.PathLike, obj: Any) -> None:
     """Atomic JSON write (UTF-8 · LF · trailing newline)."""
     path = Path(path)

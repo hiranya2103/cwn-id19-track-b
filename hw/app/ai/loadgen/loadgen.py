@@ -59,6 +59,7 @@ import re
 import shlex
 import shutil
 import signal
+import socket
 import ssl
 import subprocess
 import sys
@@ -991,6 +992,8 @@ def cmd_eval(args: argparse.Namespace) -> int:
     for it in todo:
         it["body"] = chat_body(args.model, it.pop("url"), system, user, args.max_tokens, stream=False)
         it["head"] = request_head(target, key, it["name"], len(it["body"]), keepalive=False)
+    if todo:
+        sc.require_gateway(args.url, key, [args.model])
     stats = {"done": 0, "errors": 0}
     t0 = time.time()
 
@@ -1247,8 +1250,19 @@ def cmd_nginx_conf(args: argparse.Namespace) -> int:
         dest.write_text(text, encoding="utf-8", newline="\n")
         if subprocess.run(["nginx", "-t"]).returncode != 0:
             raise SystemExit("nginx -t failed")
-        running = subprocess.run(["pgrep", "-x", "nginx"], capture_output=True).returncode == 0
-        rc = subprocess.run(["nginx", "-s", "reload"] if running else ["nginx"]).returncode
+        # reload works only with a live master (a zombie or a stale pid file would fool pgrep) -> else start;
+        # no inherited stdio, or the daemon would keep the caller's pipe open
+        quiet = {"stdin": subprocess.DEVNULL, "stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL}
+        running = subprocess.run(["nginx", "-s", "reload"], **quiet).returncode == 0
+        rc = 0 if running else subprocess.run(["nginx"], **quiet).returncode
+        for _ in range(20):  # the port must really listen
+            try:
+                socket.create_connection(("127.0.0.1", int(str(args.listen).split(":")[-1])), timeout=1).close()
+                break
+            except OSError:
+                time.sleep(0.5)
+        else:
+            raise SystemExit(f"nginx does not listen on {args.listen} - see /var/log/nginx/error.log")
         log(f"installed {dest} · nginx {'reload' if running else 'start'} rc={rc}")
         return rc
     return 0
