@@ -1,0 +1,28 @@
+== LF (CR count per text file in fresh clone · 0 expected)
+text files 88 · files with CR 0
+script-type files:
+dashboard/make_mp4.sh docker-compose.yml mock-ai/Dockerfile nginx/Dockerfile nginx/docker-entrypoint.sh nginx/nginx.conf.template test/evidence/timed_up.sh test/run-smoke.sh web/Dockerfile web/db/schema.sql web/docker-entrypoint.sh 
+== bash -n
+ok dashboard/make_mp4.sh
+ok nginx/docker-entrypoint.sh
+ok test/evidence/timed_up.sh
+ok test/run-smoke.sh
+ok web/docker-entrypoint.sh
+== python ast
+ok ai/loadgen/loadgen.py
+ok ai/train/prepare.py
+ok ai/train/stormeye_common.py
+ok ai/train/train_lora.py
+ok ai/train/val_eval.py
+ok dashboard/capture.py
+ok dashboard/server.py
+ok mock-ai/main.py
+ok test/fixtures/make_fixtures.py
+== secrets
+no key patterns
+.env.example:7:AI_API_KEY=mock-key-change-me
+== BUG_MODE readers
+web/lib/rules.ts:10: * ไฟล์นี้เป็นที่เดียวที่อ่าน BUG_MODE · ห้ามอ่าน process.env.BUG_MODE ที่อื่น
+web/lib/rules.ts:24:  typeof process !== 'undefined' ? process.env.BUG_MODE : undefined,
+== use server
+none

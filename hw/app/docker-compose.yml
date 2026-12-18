@@ -1,0 +1,120 @@
+# StormEye · hw-19b-w4rzne · เครื่องเรา (DESIGN.md §1 · §6.1)
+#
+#   cp .env.example .env
+#   docker compose up -d --build
+#   curl http://127.0.0.1:3430/api/health   # → 200 {"status":"ok"}
+#
+# service: web (Next.js + sharp + Dispatcher ใน process เดียวกัน) · db (PostgreSQL 16)
+#          · nginx (least_conn · API key · proxy_buffering off · failover · ล็อก hw)
+#          · mock-ai-0 (:8001) · mock-ai-1 (:8002) · API แบบ OpenAI เดียวกับ vLLM
+# ค่าลับทั้งหมดมาจาก .env · ไฟล์นี้มีเฉพาะค่าเริ่มต้นของโหมดจำลอง
+
+# ตั้งชื่อ project เอง · โฟลเดอร์ชื่อ app เหมือนข้อ A จึงกันไม่ให้ compose ทับ stack ของข้อ A
+name: cwn19b-stormeye
+
+x-tag-env: &tag-env
+  STUDENT_TAG: ${STUDENT_TAG:-hw-19b-w4rzne}
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: stormeye
+      POSTGRES_USER: stormeye
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-stormeye-local}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./web
+      args:
+        GIT_COMMIT: ${GIT_COMMIT:-dev}
+    ports:
+      - "${WEB_PORT:-3430}:3000"
+    environment:
+      <<: *tag-env
+      DATABASE_URL: postgresql://stormeye:${POSTGRES_PASSWORD:-stormeye-local}@db:5432/stormeye
+      AI_MODE: ${AI_MODE:-mock}
+      AI_BASE_URL: ${AI_BASE_URL:-http://nginx:8080}
+      AI_API_KEY: ${AI_API_KEY:-mock-key-change-me}
+      AI_MODEL: ${AI_MODEL:-stormeye}
+      VAST_INSTANCE_ID: ${VAST_INSTANCE_ID:-}
+      ENABLE_TEST_API: ${ENABLE_TEST_API:-0}
+      TEST_KEY: ${TEST_KEY:-}
+      BUG_MODE: ${BUG_MODE:-0}
+      DISPATCH_WORKERS: ${DISPATCH_WORKERS:-4}
+      # POST /api/test/reset ล้างตัวนับ fail2 ของ mock (ไม่ผ่าน NGINX)
+      MOCK_AI_URLS: http://mock-ai-0:8001,http://mock-ai-1:8002
+      SESSION_SECRET: ${SESSION_SECRET:-stormeye-dev-session-secret}
+      SEED_PASSWORD: ${SEED_PASSWORD:-Hw-test-pass}
+      GIT_COMMIT: ${GIT_COMMIT:-dev}
+      TZ: Asia/Bangkok
+    depends_on:
+      db:
+        condition: service_healthy
+      nginx:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+
+  nginx:
+    build: ./nginx
+    environment:
+      <<: *tag-env
+      # ใช้สร้าง /etc/nginx/hw_api_key.conf ตอนเริ่ม (ตรวจ Bearer key) · mock/vLLM ไม่ตรวจซ้ำ
+      AI_API_KEY: ${AI_API_KEY:-mock-key-change-me}
+    volumes:
+      # ล็อก hw → hw/app/logs/nginx_access.log (DESIGN §3 · §6.1)
+      - ./logs:/var/log/hw
+    expose:
+      - "8080"
+    depends_on:
+      - mock-ai-0
+      - mock-ai-1
+    restart: unless-stopped
+
+  mock-ai-0:
+    build: ./mock-ai
+    environment:
+      <<: *tag-env
+      PORT: "8001"
+      SERVER_NAME: mock-ai-0
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      STATE_DIR: /state
+    volumes:
+      - mock-state:/state
+    expose:
+      - "8001"
+    restart: unless-stopped
+
+  mock-ai-1:
+    build: ./mock-ai
+    environment:
+      <<: *tag-env
+      PORT: "8002"
+      SERVER_NAME: mock-ai-1
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      STATE_DIR: /state
+    volumes:
+      - mock-state:/state
+    expose:
+      - "8002"
+    restart: unless-stopped
+
+volumes:
+  db-data:
+  # ตัวนับ fail2 ใช้ร่วมกันทั้ง mock-ai-0 และ mock-ai-1 (DESIGN §6.3)
+  mock-state:

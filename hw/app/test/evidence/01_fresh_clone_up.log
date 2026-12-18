@@ -1,0 +1,303 @@
+[timed_up] 2026-12-18T02:44:28Z start · /workspace/plans/cwn19b/app/.fresh-clone/app · port 3431
+ Image cwn19b-stormeye-mock-ai-0 Building 
+ Image cwn19b-stormeye-mock-ai-1 Building 
+ Image cwn19b-stormeye-web Building 
+ Image cwn19b-stormeye-nginx Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.08kB done
+#1 DONE 0.0s
+
+#2 [nginx internal] load build definition from Dockerfile
+#2 transferring dockerfile: 545B 0.0s done
+#2 DONE 0.0s
+
+#3 [mock-ai-1 internal] load build definition from Dockerfile
+#3 transferring dockerfile: 421B 0.0s done
+#3 DONE 0.0s
+
+#4 [web internal] load build definition from Dockerfile
+#4 transferring dockerfile: 1.47kB 0.1s done
+#4 DONE 0.1s
+
+#5 [mock-ai-1 internal] load metadata for docker.io/library/python:3.12-slim
+#5 ...
+
+#6 [web internal] load metadata for docker.io/library/node:22-bookworm-slim
+#6 DONE 2.0s
+
+#7 [nginx internal] load metadata for docker.io/library/nginx:1.27-alpine
+#7 DONE 2.1s
+
+#5 [mock-ai-0 internal] load metadata for docker.io/library/python:3.12-slim
+#5 DONE 2.0s
+
+#8 [nginx internal] load .dockerignore
+#8 transferring context: 2B 0.0s done
+#8 DONE 0.1s
+
+#9 [mock-ai-0 internal] load .dockerignore
+#9 transferring context: 2B 0.0s done
+#9 DONE 0.1s
+
+#10 [nginx internal] load build context
+#10 DONE 0.0s
+
+#11 [mock-ai-1 internal] load build context
+#11 DONE 0.0s
+
+#12 [mock-ai-1 1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#12 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#12 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#12 DONE 0.1s
+
+#13 [web internal] load .dockerignore
+#13 transferring context: 100B 0.1s done
+#13 DONE 0.1s
+
+#14 [nginx 1/5] FROM docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+#14 resolve docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10 0.0s done
+#14 DONE 0.1s
+
+#15 [web migrate-deps 1/3] FROM docker.io/library/node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
+#15 resolve docker.io/library/node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 0.0s done
+#15 DONE 0.0s
+
+#10 [nginx internal] load build context
+#10 transferring context: 1.84kB 0.0s done
+#10 DONE 0.0s
+
+#11 [mock-ai-1 internal] load build context
+#11 transferring context: 10.09kB 0.0s done
+#11 DONE 0.1s
+
+#16 [nginx 2/5] RUN rm -f /etc/nginx/conf.d/default.conf && mkdir -p /var/log/hw
+#16 CACHED
+
+#17 [nginx 4/5] COPY docker-entrypoint.sh /docker-entrypoint.d/05-hw-api-key.sh
+#17 CACHED
+
+#18 [nginx 3/5] COPY nginx.conf.template /etc/nginx/templates/hw.conf.template
+#18 CACHED
+
+#19 [nginx 5/5] RUN sed -i 's/\r$//' /docker-entrypoint.d/05-hw-api-key.sh && chmod +x /docker-entrypoint.d/05-hw-api-key.sh
+#19 CACHED
+
+#20 [mock-ai-0 4/6] RUN pip install --no-cache-dir -r requirements.txt
+#20 CACHED
+
+#21 [mock-ai-0 5/6] COPY main.py ./
+#21 CACHED
+
+#22 [mock-ai-0 2/6] WORKDIR /app
+#22 CACHED
+
+#23 [mock-ai-0 3/6] COPY requirements.txt ./
+#23 CACHED
+
+#24 [mock-ai-0 6/6] RUN mkdir -p /state
+#24 CACHED
+
+#25 [nginx] exporting to image
+#25 exporting layers done
+#25 exporting manifest sha256:0206ffcce2e1d813281c8d001908c56da135a5e2244ec80d41be9024c032a736 done
+#25 exporting config sha256:a0b00b9d8603cbdaf57ea7d8a5a7db486c07000acddf97cc03f4bbab09afa8c5 done
+#25 exporting attestation manifest sha256:d7ee18cdf708b4ad0296cb81e411ce59ce482f7ed28697f96cd0e8dc8ee04d73 0.1s done
+#25 exporting manifest list sha256:e2ba0d1c93c9bafb96c85a119ea72b4cdd4a90aa0c4defa0a2f122d26f473c1f
+#25 ...
+
+#26 [mock-ai-0] exporting to image
+#26 exporting layers done
+#26 exporting manifest sha256:65092c1cb3e09da53dcd3b3f58805c3fe6c5f31d4b13c13b7a6164a910728b5b done
+#26 exporting config sha256:f415272c748427188d7e723dd66036b39e328c9ca8e7c76011edabdcde635d5f done
+#26 exporting attestation manifest sha256:f926ba692b236388c536295fdfb485d3ea358e78e83949511342b168fca0e701 0.1s done
+#26 exporting manifest list sha256:805fbcbd5a313511bc63bc3fe72bbe0bef86cdca62a2fcd9d5aa9ab65b4da474 0.0s done
+#26 naming to docker.io/library/cwn19b-stormeye-mock-ai-0:latest 0.0s done
+#26 unpacking to docker.io/library/cwn19b-stormeye-mock-ai-0:latest 0.0s done
+#26 DONE 0.3s
+
+#25 [nginx] exporting to image
+#25 exporting manifest list sha256:e2ba0d1c93c9bafb96c85a119ea72b4cdd4a90aa0c4defa0a2f122d26f473c1f 0.0s done
+#25 naming to docker.io/library/cwn19b-stormeye-nginx:latest 0.0s done
+#25 unpacking to docker.io/library/cwn19b-stormeye-nginx:latest 0.0s done
+#25 DONE 0.3s
+
+#27 [mock-ai-1] exporting to image
+#27 exporting layers done
+#27 exporting manifest sha256:a4e4b4c583af8a26a30b1963096efb0b490cb3b24424a64824aad20ecf4ec71f done
+#27 exporting config sha256:2b5de735899e07aafb607a3d63a4a422d723b932cfbc207195fa20332e6060f0 0.0s done
+#27 exporting attestation manifest sha256:fb2fa8284546ea25a8154b9b803029b3640642710b2ee083aa3554c2f09851bb 0.1s done
+#27 exporting manifest list sha256:72a4869920bfbed5bbf110d20b9437713d7285b292c1fc781d39c10d674136e2 0.1s done
+#27 naming to docker.io/library/cwn19b-stormeye-mock-ai-1:latest done
+#27 unpacking to docker.io/library/cwn19b-stormeye-mock-ai-1:latest 0.0s done
+#27 DONE 0.3s
+
+#28 [web internal] load build context
+#28 transferring context: 298.44kB 0.6s done
+#28 DONE 0.6s
+
+#29 [mock-ai-0] resolving provenance for metadata file
+#29 DONE 0.1s
+
+#30 [mock-ai-1] resolving provenance for metadata file
+#30 DONE 0.1s
+
+#31 [nginx] resolving provenance for metadata file
+#31 DONE 0.0s
+
+#32 [web deps 2/4] WORKDIR /app
+#32 CACHED
+
+#33 [web deps 3/4] COPY package.json package-lock.json* ./
+#33 CACHED
+
+#34 [web deps 4/4] RUN if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+#34 CACHED
+
+#35 [web builder 3/5] COPY --from=deps /app/node_modules ./node_modules
+#35 CACHED
+
+#36 [web builder 4/5] COPY . .
+#36 DONE 0.1s
+
+#37 [web builder 5/5] RUN mkdir -p public && npm run build
+#37 0.830 
+#37 0.830 > stormeye-web@0.1.0 build
+#37 0.830 > next build
+#37 0.830 
+#37 1.852    ▲ Next.js 15.5.31
+#37 1.852    - Experiments (use with caution):
+#37 1.852      · middlewareClientMaxBodySize: "200mb"
+#37 1.853 
+#37 1.901    Creating an optimized production build ...
+#37 14.04  ✓ Compiled successfully in 8.2s
+#37 14.05    Linting and checking validity of types ...
+#37 19.61    Collecting page data ...
+#37 22.41    Generating static pages (0/2) ...
+#37 23.05  ✓ Generating static pages (2/2)
+#37 24.14    Finalizing page optimization ...
+#37 24.14    Collecting build traces ...
+#37 53.06 
+#37 53.06 Route (app)                                 Size  First Load JS
+#37 53.06 ┌ ƒ /_not-found                            991 B         104 kB
+#37 53.06 ├ ƒ /api/batches                           157 B         103 kB
+#37 53.06 ├ ƒ /api/batches/[id]                      157 B         103 kB
+#37 53.06 ├ ƒ /api/health                            157 B         103 kB
+#37 53.06 ├ ƒ /api/items                             157 B         103 kB
+#37 53.06 ├ ƒ /api/items/[id]/override               157 B         103 kB
+#37 53.06 ├ ƒ /api/login                             157 B         103 kB
+#37 53.06 ├ ƒ /api/logout                            157 B         103 kB
+#37 53.06 ├ ƒ /api/me                                157 B         103 kB
+#37 53.06 ├ ƒ /api/report                            157 B         103 kB
+#37 53.06 ├ ƒ /api/report.csv                        157 B         103 kB
+#37 53.06 ├ ƒ /api/telemetry                         157 B         103 kB
+#37 53.06 ├ ƒ /api/test/dispatcher                   157 B         103 kB
+#37 53.06 ├ ƒ /api/test/reset                        157 B         103 kB
+#37 53.06 ├ ƒ /batches/[id]                          157 B         103 kB
+#37 53.06 ├ ƒ /login                               1.65 kB         104 kB
+#37 53.06 ├ ƒ /report                                953 B         104 kB
+#37 53.06 ├ ƒ /results                             3.43 kB         106 kB
+#37 53.06 ├ ƒ /submit                              1.76 kB         105 kB
+#37 53.06 └ ƒ /telemetry                           2.07 kB         105 kB
+#37 53.06 + First Load JS shared by all             103 kB
+#37 53.06   ├ chunks/255-7494a9ede854e6b1.js       46.6 kB
+#37 53.06   ├ chunks/4bd1b696-c023c6e3521b1417.js  54.2 kB
+#37 53.06   └ other shared chunks (total)          1.92 kB
+#37 53.06 
+#37 53.06 
+#37 53.07 ƒ  (Dynamic)  server-rendered on demand
+#37 53.07 
+#37 53.14 npm notice
+#37 53.14 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#37 53.14 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#37 53.14 npm notice To update run: npm install -g npm@12.2.3
+#37 53.14 npm notice
+#37 DONE 53.3s
+
+#32 [web deps 2/4] WORKDIR /app
+#32 CACHED
+
+#38 [web runner 3/9] COPY --from=builder --chown=node:node /app/.next/standalone ./
+#38 ...
+
+#39 [web migrate-deps 2/3] WORKDIR /m
+#39 CACHED
+
+#40 [web migrate-deps 3/3] RUN npm init -y >/dev/null && npm install --no-audit --no-fund --omit=dev pg@^8.16.0 bcryptjs@^3.0.3
+#40 CACHED
+
+#38 [web runner 3/9] COPY --from=builder --chown=node:node /app/.next/standalone ./
+#38 DONE 0.5s
+
+#41 [web runner 4/9] COPY --from=builder --chown=node:node /app/.next/static ./.next/static
+#41 DONE 0.1s
+
+#42 [web runner 5/9] COPY --from=builder --chown=node:node /app/public ./public
+#42 DONE 0.1s
+
+#43 [web runner 6/9] COPY --from=builder --chown=node:node /app/db ./db
+#43 DONE 0.1s
+
+#44 [web runner 7/9] COPY --from=migrate-deps --chown=node:node /m/node_modules ./db/node_modules
+#44 DONE 0.2s
+
+#45 [web runner 8/9] COPY --chown=node:node docker-entrypoint.sh ./docker-entrypoint.sh
+#45 DONE 0.1s
+
+#46 [web runner 9/9] RUN sed -i 's/\r$//' ./docker-entrypoint.sh && chmod +x ./docker-entrypoint.sh
+#46 DONE 0.6s
+
+#47 [web] exporting to image
+#47 exporting layers
+#47 exporting layers 3.5s done
+#47 exporting manifest sha256:514f270097ffe8f68176373a022d0b0e1e9643b49d7587a3f14d867b3f278e08 0.0s done
+#47 exporting config sha256:44ab31f3ed39ee677dd1d0e4c7220bbf5847cdd52d8a0692243ae4d70faee105 0.0s done
+#47 exporting attestation manifest sha256:1a8553ce6852972bb42bb6b33f250e7da9864cf899664231c44fb357e3f9b981 0.0s done
+#47 exporting manifest list sha256:560fc6030d89c230bf3efb45690ed676b9bb090dddf701aa5d2098574cd67da8
+#47 exporting manifest list sha256:560fc6030d89c230bf3efb45690ed676b9bb090dddf701aa5d2098574cd67da8 0.0s done
+#47 naming to docker.io/library/cwn19b-stormeye-web:latest done
+#47 unpacking to docker.io/library/cwn19b-stormeye-web:latest
+#47 unpacking to docker.io/library/cwn19b-stormeye-web:latest 1.0s done
+#47 DONE 4.7s
+
+#48 [web] resolving provenance for metadata file
+#48 DONE 0.0s
+ Image cwn19b-stormeye-mock-ai-1 Built 
+ Image cwn19b-stormeye-mock-ai-0 Built 
+ Image cwn19b-stormeye-nginx Built 
+ Image cwn19b-stormeye-web Built 
+ Network cwn19b-stormeye_default Creating 
+ Network cwn19b-stormeye_default Creating 
+ Volume cwn19b-stormeye_db-data Creating 
+ Volume cwn19b-stormeye_db-data Creating 
+ Volume cwn19b-stormeye_mock-state Creating 
+ Volume cwn19b-stormeye_mock-state Creating 
+ Volume cwn19b-stormeye_db-data Created 
+ Volume cwn19b-stormeye_db-data Created 
+ Volume cwn19b-stormeye_mock-state Created 
+ Volume cwn19b-stormeye_mock-state Created 
+ Network cwn19b-stormeye_default Created 
+ Network cwn19b-stormeye_default Created 
+ Container cwn19b-stormeye-mock-ai-1-1 Creating 
+ Container cwn19b-stormeye-db-1 Creating 
+ Container cwn19b-stormeye-mock-ai-0-1 Creating 
+ Container cwn19b-stormeye-db-1 Created 
+ Container cwn19b-stormeye-mock-ai-1-1 Created 
+ Container cwn19b-stormeye-mock-ai-0-1 Created 
+ Container cwn19b-stormeye-nginx-1 Creating 
+ Container cwn19b-stormeye-nginx-1 Created 
+ Container cwn19b-stormeye-web-1 Creating 
+ Container cwn19b-stormeye-web-1 Created 
+ Container cwn19b-stormeye-db-1 Starting 
+ Container cwn19b-stormeye-mock-ai-0-1 Starting 
+ Container cwn19b-stormeye-mock-ai-1-1 Starting 
+ Container cwn19b-stormeye-db-1 Started 
+ Container cwn19b-stormeye-db-1 Waiting 
+ Container cwn19b-stormeye-mock-ai-0-1 Started 
+ Container cwn19b-stormeye-mock-ai-1-1 Started 
+ Container cwn19b-stormeye-nginx-1 Starting 
+ Container cwn19b-stormeye-nginx-1 Started 
+ Container cwn19b-stormeye-db-1 Healthy 
+ Container cwn19b-stormeye-web-1 Starting 
+ Container cwn19b-stormeye-web-1 Started 
+[timed_up] compose up rc=0 · 73.25 s
+[timed_up] /api/health 200 {"status":"ok"} · 74.91 s since cp

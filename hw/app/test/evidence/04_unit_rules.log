@@ -1,0 +1,15 @@
+== BUG_MODE=0
+# tests 67
+# pass 67
+# fail 0
+# cancelled 0
+== BUG_MODE=1
+    not ok 8 - TC-R2-2 p35.png (128×128 ขาว 0 แถว · p35) → WARN
+    not ok 13 - TC-R3-2 p10_cloud60.png (100×100 ขาว 60 แถว · p10) → OK
+not ok 1 - spec · R1–R4 + G7 จากภาพจริง (BUG_MODE=1)
+    not ok 3 - TC-G3-3 ชุดด่วน 6 ภาพ → ปฏิเสธ
+not ok 2 - spec · G3 (BUG_MODE=1)
+# tests 67
+# pass 64
+# fail 3
+# cancelled 0

@@ -32,3 +32,10 @@ playwright-report/
 test-results/
 .DS_Store
 Thumbs.db
+
+# hw/app build/test output
+.fresh-clone/
+*.tsbuildinfo
+test/fixtures/out/
+logs/*.log
+.deps/

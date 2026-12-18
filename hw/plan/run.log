@@ -1,0 +1,116 @@
+▶ run cwn19b-20261217 · run directory /workspace/.agent-team/cwn19b-20261217
+· บัญชีที่อนุญาต: yolo1, yolo2, yolo3, yolo4, yolo5, cyolo1, cyolo2, cyolo3, cyolo4, cyolo5
+· ใช้ผลตรวจความพร้อม (เรียกจริง) จาก cache ≤10 นาที: yolo1=พร้อม@17:29:42, yolo2=พร้อม@17:29:43, yolo3=พร้อม@17:29:43, yolo4=พร้อม@17:29:42, yolo5=พร้อม@17:29:43, cyolo1=พร้อม@17:29:44, cyolo2=พร้อม@17:29:44, cyolo3=พร้อม@17:29:45, cyolo4=พร้อม@17:29:44, cyolo5=พร้อม@17:29:44
+· แผน: B01→yolo1, B06→cyolo/cyolo/cyolo, B07→cyolo2, B08→yolo2, B02→yolo/cyolo, B03→yolo3, B04→yolo4, B09→yolo5, B05→yolo1, B10→yolo2, B11→yolo3
+▶ B07 → cyolo2 (gpt-6-luna/medium)
+▶ B08 → yolo2 (opus/xhigh)
+▶ B01 → yolo1 (opus/high)
+▶ B06#A → cyolo1 (gpt-6-luna/medium)
+▶ B06#B → cyolo3 (gpt-6-luna/medium)
+✔ B06#A ← cyolo1 12.5s in=15113 out=422 
+✔ B06#B ← cyolo3 14.8s in=30404 out=478 
+▶ B06#judge → cyolo4 (gpt-6-luna/medium)
+✔ B06#judge ← cyolo4 6.2s in=15288 out=51 
+✔ B07 ← cyolo2 177.7s in=305114 out=5494 
+✘ B01 ← yolo1 54119.6s in=54 out=20498 (auth_expired: Failed to authenticate. API Error: 401 OAuth access token has expired. Re-authe…)
+↪ ย้ายงาน B01: yolo1 → yolo4 (yolo1 ล้มเพราะ auth_expired)
+▶ B01 → yolo4 (opus/high)
+▶ resume cwn19b-20261217: รันใหม่เฉพาะ B01, B08, B02, B03, B04, B09, B05, B10, B11 (งานที่สำเร็จแล้วไม่รันซ้ำ)
+· ตรวจความพร้อมด้วยการเรียกจริง: yolo1, yolo2, yolo3, yolo4, yolo5, cyolo1, cyolo2, cyolo3, cyolo4, cyolo5
+▶ B08 → yolo5 (opus/xhigh)
+▶ B01 → yolo4 (opus/high)
+✔ B01 ← yolo4 36.7s in=18 out=2361 
+▶ B03 → yolo2 (opus/high)
+▶ B02#w1 → yolo3 (opus/high)
+✔ B03 ← yolo2 115.3s in=18 out=10439 
+▶ B09 → yolo4 (opus/xhigh)
+✔ B08 ← yolo5 409.3s in=52 out=25482 
+✔ B02#w1 ← yolo3 391.4s in=50 out=34204 
+▶ B02#r1 → cyolo2 (gpt-6-luna/high)
+✔ B02#r1 ← cyolo2 173.3s in=725283 out=4340 
+✔ B02 APPROVED ในรอบ 1
+▶ B04 → yolo3 (opus/xhigh)
+✔ B04 ← yolo3 600.1s in=84 out=45274 
+▶ B05 → yolo5 (opus/high)
+✔ B09 ← yolo4 1259.6s in=74 out=102975 
+▶ B10 → yolo1 (sonnet/medium)
+✔ B05 ← yolo5 324.9s in=30 out=13480 
+✔ B10 ← yolo1 510.1s in=44 out=18825 
+▶ B11 → yolo2 (opus/xhigh)
+⏸ yolo2 หยุดรับงานใหม่: โควตา 100% ≥ เกณฑ์ 98%
+✘ B11 ← yolo2 2313.0s in=142 out=77096 (error: You've hit your 5-hour limit · resets 1:30pm (Asia/Bangkok))
+✘ B11: You've hit your 5-hour limit · resets 1:30pm (Asia/Bangkok)
+
+## สรุป run cwn19b-20261217
+run directory: /workspace/.agent-team/cwn19b-20261217
+
+| งาน | บัญชี | รุ่น/effort | เวลา s | input tokens | output tokens | สถานะ |
+|---|---|---|---|---|---|---|
+| B01 | yolo1,yolo4 | opus/high | 36.9 | 72 | 22859 | ok |
+| B06 | cyolo1,cyolo3,cyolo4 | gpt-6-luna/medium | 21.7 | 60805 | 951 | ok |
+| B07 | cyolo2 | gpt-6-luna/medium | 178.0 | 305114 | 5494 | ok |
+| B08 | yolo5 | opus/xhigh | 409.6 | 52 | 25482 | ok |
+| B02 | cyolo2,yolo3 | gpt-6-luna/high,opus/high | 565.4 | 725333 | 38544 | ok (APPROVED รอบ 1 โดย cyolo2) |
+| B03 | yolo2 | opus/high | 115.7 | 18 | 10439 | ok |
+| B04 | yolo3 | opus/xhigh | 600.3 | 84 | 45274 | ok |
+| B09 | yolo4 | opus/xhigh | 1259.9 | 74 | 102975 | ok |
+| B05 | yolo5 | opus/high | 325.2 | 30 | 13480 | ok |
+| B10 | yolo1 | sonnet/medium | 510.4 | 44 | 18825 | ok |
+| B11 | yolo2 | opus/xhigh | 2313.3 | 142 | 77096 | failed: You've hit your 5-hour limit · resets 1:30pm (Asia/Bangkok) |
+
+การย้ายงานลูกทีม:
+| งาน | จาก | ไป | เหตุผล | เวลา |
+|---|---|---|---|---|
+| B01 | yolo1 | yolo4 | yolo1 ล้มเพราะ auth_expired | 08:32:26 |
+
+โควตาของบัญชีที่ใช้:
+| บัญชี | โควตาล่าสุด |
+|---|---|
+| cyolo1 | week 14% (ข้อมูล 2026-11-11 14:04) |
+| cyolo2 | week 11% (ข้อมูล 2026-11-11 13:22) |
+| cyolo3 | week 14% (ข้อมูล 2026-11-11 13:23) |
+| cyolo4 | week 14% (ข้อมูล 2026-11-11 13:23) |
+| yolo1 | session 77% · week 80% (ข้อมูล 2026-12-18 09:19) |
+| yolo2 | session 100% · week 82% (ข้อมูล 2026-12-18 10:00) |
+| yolo3 | session 66% · week 78% (ข้อมูล 2026-12-18 09:09) |
+| yolo4 | session 71% · week 79% (ข้อมูล 2026-12-18 09:12) |
+| yolo5 | session 74% · week 79% (ข้อมูล 2026-12-18 09:14) |
+▶ resume cwn19b-20261217: รันใหม่เฉพาะ B11 (งานที่สำเร็จแล้วไม่รันซ้ำ)
+· ตรวจความพร้อมด้วยการเรียกจริง: yolo1, yolo2, yolo3, yolo4, yolo5, cyolo1, cyolo2, cyolo3, cyolo4, cyolo5
+▶ B11 → yolo5 (opus/xhigh)
+✔ B11 ← yolo5 522.9s in=28 out=8554 
+
+## สรุป run cwn19b-20261217
+run directory: /workspace/.agent-team/cwn19b-20261217
+
+| งาน | บัญชี | รุ่น/effort | เวลา s | input tokens | output tokens | สถานะ |
+|---|---|---|---|---|---|---|
+| B01 | yolo1,yolo4 | opus/high | 36.9 | 72 | 22859 | ok |
+| B06 | cyolo1,cyolo3,cyolo4 | gpt-6-luna/medium | 21.7 | 60805 | 951 | ok |
+| B07 | cyolo2 | gpt-6-luna/medium | 178.0 | 305114 | 5494 | ok |
+| B08 | yolo5 | opus/xhigh | 409.6 | 52 | 25482 | ok |
+| B02 | cyolo2,yolo3 | gpt-6-luna/high,opus/high | 565.4 | 725333 | 38544 | ok (APPROVED รอบ 1 โดย cyolo2) |
+| B03 | yolo2 | opus/high | 115.7 | 18 | 10439 | ok |
+| B04 | yolo3 | opus/xhigh | 600.3 | 84 | 45274 | ok |
+| B09 | yolo4 | opus/xhigh | 1259.9 | 74 | 102975 | ok |
+| B05 | yolo5 | opus/high | 325.2 | 30 | 13480 | ok |
+| B10 | yolo1 | sonnet/medium | 510.4 | 44 | 18825 | ok |
+| B11 | yolo2,yolo5 | opus/xhigh | 523.2 | 170 | 85650 | ok |
+
+การย้ายงานลูกทีม:
+| งาน | จาก | ไป | เหตุผล | เวลา |
+|---|---|---|---|---|
+| B01 | yolo1 | yolo4 | yolo1 ล้มเพราะ auth_expired | 08:32:26 |
+
+โควตาของบัญชีที่ใช้:
+| บัญชี | โควตาล่าสุด |
+|---|---|
+| cyolo1 | week 14% (ข้อมูล 2026-11-11 14:04) |
+| cyolo2 | week 11% (ข้อมูล 2026-11-11 13:22) |
+| cyolo3 | week 14% (ข้อมูล 2026-11-11 13:23) |
+| cyolo4 | week 14% (ข้อมูล 2026-11-11 13:23) |
+| yolo1 | session 100% · week 82% (ข้อมูล 2026-12-18 10:00) |
+| yolo2 | session 100% · week 82% (ข้อมูล 2026-12-18 10:00) |
+| yolo3 | session 100% · week 82% (ข้อมูล 2026-12-18 10:00) |
+| yolo4 | session 100% · week 82% (ข้อมูล 2026-12-18 10:00) |
+| yolo5 | session 7% · week 1% (ข้อมูล 2026-12-18 10:10) |

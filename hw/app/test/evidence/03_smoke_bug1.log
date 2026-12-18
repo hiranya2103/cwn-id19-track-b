@@ -1,0 +1,165 @@
+npm notice run npx
+npm notice run 'playwright' test smoke.spec.ts
+
+Running 19 tests using 1 worker
+
+  [V1] house.png → OK seq 1 attempts 1 upstream 172.19.0.3:8001 · answer {"label":"undamaged","p_pct":10,"summary_len":13} · S 128 W 0 P_px 16384
+  ✓   1 smoke.spec.ts:402:1 › V1 · เปิดระบบ · health · ล็อกอิน 4 บัญชี · รหัสผิด · house.png → OK (6.2s)
+  [V2] p39.png → WARN · p40.png → WARN · p41.png → WARN · p69.png → WARN · p70.png → ALERT · p71.png → ALERT (p39.png p39 S128 W0 P16384 · p40.png p40 S128 W0 P16384 · p41.png p41 S128 W0 P16384 · p69.png p69 S128 W0 P16384 · p70.png p70 S128 W0 P16384 · p71.png p71 S128 W0 P16384)
+  ✓   2 smoke.spec.ts:512:3 › V2 · R1 p_pct เส้น 40 และเส้น 70 (3.1s)
+  [V3] p34.png → OK · p35.png → OK · p36.png → WARN · p65.png → WARN · p66.png → WARN (p34.png p34 S128 W0 P16384 · p35.png p35 S128 W0 P16384 · p36.png p36 S128 W0 P16384 · p65.png p65 S128 W0 P16384 · p66.png p66 S128 W0 P16384)
+  ✘   3 smoke.spec.ts:512:3 › V3 · R2 35 ≤ p_pct ≤ 65 → อย่างน้อย WARN (2.9s)
+  [V4] p10_cloud59.png → OK · p10_cloud60.png → INVALID · p10_cloud61.png → INVALID (p10_cloud59.png p10 S100 W5900 P10000 · p10_cloud60.png p10 S100 W6000 P10000 · p10_cloud61.png p10 S100 W6100 P10000)
+  ✘   4 smoke.spec.ts:512:3 › V4 · R3 เมฆขาว W × 100 > 60 × P_px (ภาพจริง 59/60/61 แถว) (3.5s)
+  [V5] p10_w99.png → INVALID · p10_w100.png → OK · p10_w101.png → OK (p10_w99.png p10 S99 W0 P12672 · p10_w100.png p10 S100 W0 P12800 · p10_w101.png p10 S101 W0 P12928)
+  ✓   5 smoke.spec.ts:512:3 › V5 · R4 ด้านสั้น S < 100 (ภาพจริง 99/100/101 × 128) (3.2s)
+  [V6] p90_cloud61.png → INVALID · p90_w99.png → INVALID · p72_a.png → ALERT · p39.png → WARN · house.png → OK (p90_cloud61.png p90 S100 W6100 P10000 · p90_w99.png p90 S99 W0 P12672 · p72_a.png p72 S128 W0 P16384 · p39.png p39 S128 W0 P16384 · house.png p10 S128 W0 P16384)
+  ✓   6 smoke.spec.ts:512:3 › V6 · G7 INVALID > ALERT > WARN > OK (2.8s)
+  [V7] 0 → 400 · 31 → 400 (0 แถว) · 1 → 201 · 29 → 201 · 30 → 201 เสร็จครบใน 2.7 s · 5,242,879 → 201 · 5,242,880 → 201 · 5,242,881+2 → 400 · txt+1 → 400 · jpg → 201 OK
+  ✓   7 smoke.spec.ts:528:1 › V7 · G1 ชุด 0/1/29/30/31 · G2 ขนาดพอดี/เกิน · ไฟล์ไม่ใช่ภาพ · JPG (11.7s)
+  ✘   8 smoke.spec.ts:572:1 › V8 · G3 ชุดด่วน 4/5/6 · data-urgent (2.3s)
+  [V9] ปกติ 10 + ด่วน 5 + ด่วน 5 → UUUUNUUUUNUUNNNNNNNN (ด่วนติดกันสูงสุด 4) · ด่วนล้วน 10 → UUUUUUUUUU
+  ✓   9 smoke.spec.ts:595:1 › V9 · G4 ด่วนติดกัน ≤ 4 ขณะมีปกติรอ · ไม่มีปกติรอ → ติดกันได้ (8.5s)
+  [V10] p10_fail2.png OK/3 · p10_poison.png ERROR/3 · p72.png ALERT/1
+  ✓  10 smoke.spec.ts:633:1 › V10 · G5 fail2 → OK ครั้งที่ 3 · poison → ERROR 3 ครั้ง · p72 → ALERT 1 ครั้ง (5.0s)
+  [V11] P 199 + 1 → 201 · telemetry-pending 200 · +1 → 429 Retry-After 60 · +9 → 429 Retry-After 120 · ด่วน 5 → 201
+  ✓  11 smoke.spec.ts:648:1 › V11 · G6 P+n 200 รับ · 201 → 429 Retry-After 60 · 209 → 120 · ชุดด่วนยังรับ (9.1s)
+  [V12] 9 ตัว → 400 · "␠␠9␠␠" → 400 · 10 ตัว → 200 (WARN→OK original WARN) · 11 ตัว → 200 (ALERT→WARN) · staff1/admin1 → 403
+  ✓  12 smoke.spec.ts:677:1 › V12 · G8 เหตุผล 9/10/11 ตัว · สถานะเดิมคงอยู่ · staff/admin แก้ไม่ได้ (5.3s)
+  [V13] OK2 WARN1 INVALID1 → 66.7/none · INVALID1 ERROR1 → NA total 2 · CSV 2 แถวตรง report-row · แก้ WARN→OK → 100.0 · OK2 WARN3 → 40.0/red · OK1 WARN7 → 12.5/red · OK3 WARN3 → 50.0/none · OK3/16 → 18.8/red · OK3 WARN2 → 60.0/none
+  ✓  13 smoke.spec.ts:744:1 › V13 · G9 G10 ค่าขอบ · ไม่นับ INVALID/ERROR · เปลี่ยนตามแก้ผล · CSV ตรง report-row (10.3s)
+  [V14] staff2 เห็น U2 เท่านั้น · staff2 เปิด /batches ของ U1 ไม่เห็น · 8 หน้า → /login · 7 API → 403
+  ✓  14 smoke.spec.ts:821:1 › V14 · G12 สิทธิ์ตามบทบาท (หน้า → /login · API → 403) (7.5s)
+  [V15] 30 รายการเสร็จใน 3.7 s · 172.19.0.3:8001=15 up · 172.19.0.4:8002=15 up · ล็อก 30 บรรทัด
+  ✓  15 smoke.spec.ts:879:1 › V15 · ชุด 30 → upstream-row 2 แถว data-count > 0 · ล็อกมี 2 upstream (5.9s)
+  [V16] 20 รายการ OK ทั้งหมดใน 3.5 s · 172.19.0.3:8001=20 up · 172.19.0.4:8002=0 down
+  ✓  16 smoke.spec.ts:920:1 › V16 · stop mock-ai-1 → ชุด 20 ไม่มี ERROR · upstream mock-ai-1 down (20.4s)
+  [V17] BUG_MODE=1 ตก 3 กติกา: R2 R3 G3 · R2: p35.png ได้ OK คาด WARN · R3: p10_cloud60.png ได้ INVALID คาด OK · G3: ด่วน 6 ได้ 201 คาด 400
+  ✓  17 smoke.spec.ts:1040:1 › V17 · BUG_MODE=1 → ชุดเดียวกันตก ≥ 3 กติกา (R1–R4 · G3–G6) (10.9s)
+  [TC-SUM-1] counts {"QUEUED":0,"PROCESSING":0,"OK":1,"WARN":1,"ALERT":2,"INVALID":0,"ERROR":0} · top 1:p90.png(90) → 2:p72.png(72) → 3:p45.png(45)
+  ✓  18 smoke.spec.ts:1059:1 › TC-SUM-1 · ชุด p10 p45 p72 p90 → /batches/[id] · batch-summary OK 1 · WARN 1 · ALERT 2 · สรุป p90 → p72 → p45 (4.1s)
+  [TC-SUM-2] top 1:p72_a.png(p72 seq 1) → 2:p72_b.png(p72 seq 2) → 3:p10.png(p10 seq 3)
+  ✓  19 smoke.spec.ts:1087:1 › TC-SUM-2 · ชุด p72_a p72_b p10 → p_pct เท่ากันเรียง data-seq · ตามด้วย p10 (3.9s)
+
+
+  1) smoke.spec.ts:512:3 › V3 · R2 35 ≤ p_pct ≤ 65 → อย่างน้อย WARN ────────────────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+        "p34.png → OK",
+    -   "p35.png → WARN",
+    +   "p35.png → OK",
+        "p36.png → WARN",
+        "p65.png → WARN",
+        "p66.png → WARN",
+      ]
+
+      521 |     const stats = items.map((i) => `${i.filename} p${i.answer?.p_pct} S${i.short_side} W${i.white_px} P${i.total_px}`);
+      522 |     note(rc.id, `${got.join(' · ')} (${stats.join(' · ')})`);
+    > 523 |     expect(got).toEqual(want);
+          |                 ^
+      524 |     for (const [n] of rc.cases) expect(rowOf(rows, n).original, `${n} data-original-status`).toBe(rowOf(rows, n).status);
+      525 |   });
+      526 | }
+        at /workspace/plans/cwn19b/app/test/smoke.spec.ts:523:17
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/artifacts/smoke-V3-·-R2-35-≤-p-pct-≤-65-→-อย่างน้อย-WARN/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/artifacts/smoke-V3-·-R2-35-≤-p-pct-≤-65-→-อย่างน้อย-WARN/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/artifacts/smoke-V3-·-R2-35-≤-p-pct-≤-65-→-อย่างน้อย-WARN/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/artifacts/smoke-V3-·-R2-35-≤-p-pct-≤-65-→-อย่างน้อย-WARN/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/artifacts/smoke-V3-·-R2-35-≤-p-pct-≤-65-→-อย่างน้อย-WARN/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) smoke.spec.ts:512:3 › V4 · R3 เมฆขาว W × 100 > 60 × P_px (ภาพจริง 59/60/61 แถว) ───────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+        "p10_cloud59.png → OK",
+    -   "p10_cloud60.png → OK",
+    +   "p10_cloud60.png → INVALID",
+        "p10_cloud61.png → INVALID",
+      ]
+
+      521 |     const stats = items.map((i) => `${i.filename} p${i.answer?.p_pct} S${i.short_side} W${i.white_px} P${i.total_px}`);
+      522 |     note(rc.id, `${got.join(' · ')} (${stats.join(' · ')})`);
+    > 523 |     expect(got).toEqual(want);
+          |                 ^
+      524 |     for (const [n] of rc.cases) expect(rowOf(rows, n).original, `${n} data-original-status`).toBe(rowOf(rows, n).status);
+      525 |   });
+      526 | }
+        at /workspace/plans/cwn19b/app/test/smoke.spec.ts:523:17
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/artifacts/smoke-V4-·-R3-เมฆขาว-W-×-100-60-×-P-px-ภาพจริง-59-60-61-แถว-/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/artifacts/smoke-V4-·-R3-เมฆขาว-W-×-100-60-×-P-px-ภาพจริง-59-60-61-แถว-/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/artifacts/smoke-V4-·-R3-เมฆขาว-W-×-100-60-×-P-px-ภาพจริง-59-60-61-แถว-/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/artifacts/smoke-V4-·-R3-เมฆขาว-W-×-100-60-×-P-px-ภาพจริง-59-60-61-แถว-/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/artifacts/smoke-V4-·-R3-เมฆขาว-W-×-100-60-×-P-px-ภาพจริง-59-60-61-แถว-/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) smoke.spec.ts:572:1 › V8 · G3 ชุดด่วน 4/5/6 · data-urgent ─────────────────────────────────────
+
+    Error: ด่วน 6
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      576 |   expect((await submitUI(staff, named('urgent5', 1, 5), true)).status, 'ด่วน 5').toBe(201);
+      577 |   const o = await submitUI(staff, named('urgent6', 1, 6), true);
+    > 578 |   expect(o.status, 'ด่วน 6').toBe(400);
+          |                              ^
+      579 |   expect((await submitUI(staff, [NORMAL], false)).status, 'ปกติ 1').toBe(201);
+      580 |   await settle(rev, 10);
+      581 |   const rows = await domRows(await userPage(browser, 'reviewer1'));
+        at /workspace/plans/cwn19b/app/test/smoke.spec.ts:578:30
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/artifacts/smoke-V8-·-G3-ชุดด่วน-4-5-6-·-data-urgent/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/artifacts/smoke-V8-·-G3-ชุดด่วน-4-5-6-·-data-urgent/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/artifacts/smoke-V8-·-G3-ชุดด่วน-4-5-6-·-data-urgent/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/artifacts/smoke-V8-·-G3-ชุดด่วน-4-5-6-·-data-urgent/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    smoke.spec.ts:512:3 › V3 · R2 35 ≤ p_pct ≤ 65 → อย่างน้อย WARN ─────────────────────────────────
+    smoke.spec.ts:512:3 › V4 · R3 เมฆขาว W × 100 > 60 × P_px (ภาพจริง 59/60/61 แถว) ────────────────
+    smoke.spec.ts:572:1 › V8 · G3 ชุดด่วน 4/5/6 · data-urgent ──────────────────────────────────────
+  16 passed (2.5m)
