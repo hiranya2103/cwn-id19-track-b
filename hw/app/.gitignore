@@ -13,3 +13,4 @@ test/playwright-report/
 test/.venv/
 # Pillow ที่ติดตั้งแบบ --target ไว้สร้าง fixtures บนเครื่องที่ไม่มี Pillow (ไม่ commit ไฟล์ binary)
 test/fixtures/.deps/
+dashboard/runtime/
