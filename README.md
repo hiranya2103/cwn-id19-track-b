@@ -20,7 +20,7 @@ cp .env.example .env
 docker compose up -d --build
 ```
 
-เปิด http://localhost:3431 · ตรวจว่าเว็บพร้อมที่ http://localhost:3431/api/health · บัญชีทดสอบ `staff1` `staff2` `reviewer1` `admin1` รหัสผ่าน `Hw-test-pass`
+เปิด http://localhost:3430 · ตรวจว่าเว็บพร้อมที่ http://localhost:3430/api/health · บัญชีทดสอบ `staff1` `staff2` `reviewer1` `admin1` รหัสผ่าน `Hw-test-pass`
 
 ## เอกสาร
 
