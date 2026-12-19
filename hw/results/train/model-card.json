@@ -1,0 +1,13 @@
+{
+  "tag": "hw-19b-w4rzne",
+  "base_model": "Qwen/Qwen3-VL-2B-Instruct",
+  "train_seconds": 457.7,
+  "best_epoch": 3,
+  "files": [
+    {
+      "name": "adapter.tar.gz",
+      "sha256": "70d94b071aed635f3df2bc8e66f216c1ff83a5dccd11c46d336647e2f759b855",
+      "bytes": 64509450
+    }
+  ]
+}
